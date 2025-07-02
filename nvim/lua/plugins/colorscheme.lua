@@ -11,4 +11,11 @@ return {
       colorscheme = "vscode", -- "tokyonight-night",
     },
   },
+  -- {
+  --   "catppuccin",
+  --   optional = true,
+  --   opts = {
+  --     integrations = { blink_cmp = true },
+  --   },
+  -- }
 }
