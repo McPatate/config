@@ -4,6 +4,7 @@ return {
     opts = {
       ensure_installed = {
         "codelldb",
+        "debugpy",
         "pyright",
         "ruff",
         "rust-analyzer",

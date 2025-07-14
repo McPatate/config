@@ -65,6 +65,7 @@ return {
         "query",
         "regex",
         "ron",
+        "rst",
         "rust",
         "terraform",
         "toml",
