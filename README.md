@@ -1,8 +1,8 @@
 # Mc's configuration
 
-
 [Pimp my *nix](https://luc-sydney-georges.medium.com/pimp-my-nix-2e74b229a080)
 
+A reference for setting up a new machine. Written for macOS; Linux notes are at the end.
 
 ## Installation
 
@@ -10,41 +10,50 @@
 # Homebrew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# required for kube-fzf
-brew tap thecasualcoder/stable
-
 # Install packages - edit file to remove / add packages
+# entries with a tap prefix (e.g. hashicorp/tap/terraform) are tapped automatically
 xargs brew install < homebrew_leaves
 
-# kitty
-brew install --cask kitty
-
-# base16 shell
-git clone https://github.com/chriskempson/base16-shell.git ~/.config/base16-shell
-
-# fzf install after brew install
+# fzf key bindings and completion (creates ~/.fzf.zsh, sourced by .zshrc)
 $(brew --prefix)/opt/fzf/install
 
-# create symbolic links for config ; edit script if need be
+# terminal and font
+brew install --cask alacritty font-inconsolata-lgc-nerd-font
+
+# create symbolic links for config ; edit CONFIG_HOME and the platform sections first
 chmod +x sl.sh
 ./sl.sh
 
-# vim-plug - https://github.com/junegunn/vim-plug#neovim
-sh -c 'curl -fLo "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/site/autoload/plug.vim --create-dirs \
-       https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
-
-# Install all vim plugins
-nvim +PlugInstall +qall
-
 # vscode remove applepressandhold
 defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
-
-# tldr
-cargo install tealdeer
-tldr --update
 ```
 
+## Neovim
+
+Plain [lazy.nvim](https://github.com/folke/lazy.nvim) config, needs Neovim >= 0.12.
+
+```sh
+# first start clones lazy.nvim and installs the plugins
+nvim
+
+# or headless
+nvim --headless "+Lazy! sync" +qa
+```
+
+- Mason installs the language servers, formatters and debuggers on first start (`:Mason` to check).
+- Parsers are built by nvim-treesitter, which needs a C compiler; the `tree-sitter` CLI comes from Mason.
+- `rust-analyzer` comes from Mason; the rest of the Rust toolchain from [rustup](https://rustup.rs).
+- `lazygit`, `rg`, `fd` and `fzf` must be on the `PATH`.
+- Local plugins are looked up in `dev.path` (see `nvim/lua/config/lazy.lua`).
+
 ## Linux specifics
+
+Use the Linux section of `sl.sh` (and `git/.gitconfig-linux`) instead of the Mac one.
+
+### Light / dark switch
+
+`switch_light_dark.py` runs as a systemd user service; see the last lines of `sl.sh` to enable it.
+Both expect this repo at `~/Documents/config`.
 
 ### kube-fzf
 
