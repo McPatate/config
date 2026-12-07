@@ -35,6 +35,11 @@ decorations = "None"
 opacity = 0.95
 
 [general]
-import = ["/Users/mcpotato/.config/alacritty/base16-helios-256.toml"]
+import = ["~/.config/alacritty/base16-helios-256.toml"]
 
 [terminal]
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
