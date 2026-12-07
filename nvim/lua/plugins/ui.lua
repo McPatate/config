@@ -182,7 +182,7 @@ return {
           { "<leader>f", group = "file/find" },
           { "<leader>g", group = "git" },
           { "<leader>gh", group = "hunks" },
-          { "<leader>q", group = "quit/session" },
+          { "<leader>q", group = "quit" },
           { "<leader>s", group = "search" },
           { "<leader>sn", group = "noice" },
           { "<leader>u", group = "ui" },
