@@ -1,8 +1,9 @@
 git:
-  paging:
-    colorArg: always
-    pager: delta --syntax-theme ansi --paging=never
-
+  commit:
+    signOff: true
+  diffRenderers:
+    - colorArg: always
+      command: delta --syntax-theme ansi --paging=never
 gui:
   theme:
     lightTheme: false
