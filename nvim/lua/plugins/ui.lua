@@ -15,7 +15,7 @@ return {
     },
     keys = {
       {
-        "<leader>n",
+        "<leader>uN",
         function()
           Snacks.notifier.show_history()
         end,
