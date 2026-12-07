@@ -11,7 +11,7 @@ export KUBE_EDITOR="nvim"
 alias ga='git add'
 alias gc='git checkout'
 alias gcb='git checkout -b'
-alias gcm='git commit -m '
+alias gcm='git commit -s -m '
 alias gcmae='git commit --amend --no-edit'
 alias gd='git diff'
 alias glg='git log --graph --abbrev-commit'
@@ -22,26 +22,19 @@ alias gst='git status'
 
 alias tf='terraform'
 
-alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+alias tailscale="/Applications/Tailscale.localized/Tailscale.app/Contents/MacOS/Tailscale"
 
 # Mac Path
-export PATH=/Users/mc/Library/Python/3.9/bin:$PATH
-export PATH=/Applications/Julia-1.5.app/Contents/Resources/julia/bin:$PATH
-export PATH=/Users/mc/go/bin:$PATH
-export PATH=${KREW_ROOT:-$HOME/.krew}/bin:$PATH
-export PATH=/opt/homebrew/opt/llvm/bin:$PATH
 export PATH=/usr/local/clamav/bin:/usr/local/clamav/sbin:$PATH
-export PATH=/Users/mc/.deno/bin:$PATH
-export PATH=/Users/mc/Library/Python/3.9/bin:$PATH
 export PATH=/opt/homebrew/bin:$PATH
 export PATH=/usr/local/bin:$PATH
-export PATH=/usr/local/go/bin:$PATH
+export PATH=$HOME/go/bin:$PATH
+export PATH=/opt/homebrew/opt/postgresql@17/bin:$PATH
 
 # Paths
 
 export PATH=$HOME/.cargo/bin:$PATH
 export PATH=$(npm config get prefix)/bin:$PATH
-export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
 # Linux Path
 # export PATH=$HOME/.local/bin:$PATH
@@ -119,10 +112,10 @@ uptime
 export GPG_TTY=$(tty)
 
 # The next line updates PATH for the Google Cloud SDK.
-# if [ -f '/Users/mc/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/mc/google-cloud-sdk/path.zsh.inc'; fi
+# if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-# if [ -f '/Users/mc/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/mc/google-cloud-sdk/completion.zsh.inc'; fi
+# if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 
 bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
@@ -151,9 +144,18 @@ eval "$(starship init zsh)"
 . "$HOME/.local/bin/env"
 
 # pnpm
-export PNPM_HOME="/Users/mcpotato/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+# opencode
+export PATH=$HOME/.opencode/bin:$PATH
+
+mutagen daemon start
+
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"

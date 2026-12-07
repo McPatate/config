@@ -11,8 +11,8 @@ import sys
 from time import sleep
 
 
-CONFIG_HOME = "/Users/mcpotato/Documents/config"
-CONFIG_TARGET = "/Users/mcpotato/.config"
+CONFIG_HOME = f"{Path.home()}/Documents/config"
+CONFIG_TARGET = f"{Path.home()}/.config"
 
 
 def replace_in_file(path: str, search: str, by: str):
