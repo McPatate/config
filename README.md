@@ -41,6 +41,7 @@ nvim --headless "+Lazy! sync" +qa
 ```
 
 - Mason installs the language servers, formatters and debuggers on first start (`:Mason` to check).
+- Mason builds its Python tools (ruff, ty, debugpy) with `python3 -m venv`; on Debian/Ubuntu that needs the `python3-venv` package.
 - Parsers are built by nvim-treesitter, which needs a C compiler; the `tree-sitter` CLI comes from Mason.
 - `rust-analyzer` comes from Mason; the rest of the Rust toolchain from [rustup](https://rustup.rs).
 - `lazygit`, `rg`, `fd` and `fzf` must be on the `PATH`.
