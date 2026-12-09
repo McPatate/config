@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["astral", "pytz"]
+# ///
 import argparse
 from typing import Dict
 from astral import LocationInfo

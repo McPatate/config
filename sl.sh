@@ -44,6 +44,6 @@ ln -s $CONFIG_HOME/lazygit/config.yml $HOME/Library/Application\ Support/lazygit
 # Linux - switch light and dark
 # sudo ln -s $CONFIG_HOME/systemd $HOME/.config/systemd
 # loginctl enable-linger $USER
-# python3 -m pip install astral
+# the script's dependencies are installed by uv (see the service's ExecStart)
 # systemctl --user enable switch_light_dark.service
 # systemctl --user start switch_light_dark.service

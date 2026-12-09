@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 Type=simple
  
-ExecStart=python3 %h/Documents/config/switch_light_dark.py
+ExecStart=%h/.local/bin/uv run --script %h/Documents/config/switch_light_dark.py
  
 Restart=on-failure
  
