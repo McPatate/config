@@ -8,7 +8,7 @@
 	email = luc.sydney.georges@gmail.com
 	signingkey = 998C5CED2F5330785F8AAC3303FDFFDC9ED4497B
 [core]
-	editor = vi
+	editor = nvim
   pager = delta
 [credential]
 	helper = store
@@ -29,3 +29,9 @@
 
 [diff]
   colorMoved = default
+
+[commit]
+    gpgsign = true
+
+[init]
+	defaultBranch = main
