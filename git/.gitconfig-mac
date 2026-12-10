@@ -1,7 +1,7 @@
 [user]
   name = Luc Georges
   email = luc.sydney.georges@gmail.com
-  signingKey = 8A2B84C1466CDF50
+  signingkey = 998C5CED2F5330785F8AAC3303FDFFDC9ED4497B
 
 [init]
     defaultBranch = main

@@ -5,8 +5,8 @@
 	required = true
 [user]
 	name = Luc Georges
-	email = luc@huggingface.co
-	signingkey = 22924A120A2C2CE0
+	email = luc.sydney.georges@gmail.com
+	signingkey = 998C5CED2F5330785F8AAC3303FDFFDC9ED4497B
 [core]
 	editor = vi
   pager = delta
