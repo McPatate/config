@@ -4,8 +4,24 @@ vim.g.autoformat = true
 local opt = vim.opt
 
 opt.autowrite = true
--- Left empty over ssh so the OSC 52 clipboard integration kicks in.
-opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
+-- Over ssh, yanks go to the clipboard of the terminal's machine (OSC 52). Pastes come from
+-- nvim's own register: terminals refuse to hand their clipboard over (paste it with the
+-- terminal's own shortcut).
+local remote = vim.env.SSH_CONNECTION or vim.env.SSH_TTY
+-- Nor is there a clipboard to reach without a display (a session kept by tmux, say).
+local headless = vim.fn.has("mac") == 0 and not (vim.env.DISPLAY or vim.env.WAYLAND_DISPLAY)
+if remote or headless then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return { vim.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+  end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
+opt.clipboard = "unnamedplus"
 opt.completeopt = "menu,menuone,noselect"
 opt.conceallevel = 2
 opt.confirm = true
