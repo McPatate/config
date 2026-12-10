@@ -39,6 +39,7 @@ mutagen-io/mutagen/mutagen
 neovim
 ninja
 nmap
+openssh
 php
 pkgconf
 pre-commit
